@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BRAND TOKENS — SWAP THESE TO MATCH page.pyramidci.com/ai-builders
+   Identical token names to the HTML build. Replace the 7 colour
+   values and 3 font stacks below; nothing else needs to change.
+   ============================================================ */
+@theme {
+  --color-ink: #0b0f17;
+  --color-ink-2: #151b26;
+  --color-paper: #ffffff;
+  --color-surface: #f4f6f8;
+  --color-rule: #dfe3e9;
+  --color-accent: #2547f0;
+  --color-verified: #0f7a57;
+
+  --color-body: #0b0f17;
+  --color-muted: #5b6472;
+  --color-inverse: #ffffff;
+  --color-inverse-muted: #9aa4b4;
+
+  --font-display: var(--font-display-loaded), "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-body-loaded), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-loaded), "JetBrains Mono", "SFMono-Regular", monospace;
+
+  --spacing-gut: clamp(1.25rem, 4vw, 2.5rem);
+  --container-wrap: 1180px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  /* WCAG AA visible focus, applied globally rather than per-component. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Radix accordion height transition. */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+  .animate-accordion-down {
+    animation: accordion-down 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .animate-accordion-up {
+    animation: accordion-up 180ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Live status dot — the one ambient animation on the page. */
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.55;
+    }
+    70% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.4s cubic-bezier(0.24, 0.6, 0.35, 1) infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
